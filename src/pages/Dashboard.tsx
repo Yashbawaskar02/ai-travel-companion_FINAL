@@ -18,7 +18,7 @@ const Dashboard: React.FC = () => {
     }
   }, []);
 
-  const handlePlan = async (e: React.FormEvent) => {
+  const   handlePlan = async (e: React.FormEvent) => {
     e.preventDefault();
     setMessage("⏳ Generating itinerary...");
     try {
