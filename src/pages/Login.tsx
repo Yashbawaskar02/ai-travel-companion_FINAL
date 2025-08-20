@@ -25,8 +25,11 @@ const Login: React.FC = () => {
         return;
       }
 
-      // ✅ Save user in localStorage (so Dashboard can use it)
-      localStorage.setItem("user", JSON.stringify(data.user));
+      // ✅ Save user and token in localStorage (so Dashboard can use it)
+      localStorage.setItem("user", JSON.stringify({
+        ...data.user,
+        token: data.token
+      }));
 
       // Redirect to dashboard
       navigate("/dashboard");

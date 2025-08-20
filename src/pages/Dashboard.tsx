@@ -20,20 +20,19 @@ const Dashboard: React.FC = () => {
 
   const handlePlan = async (e: React.FormEvent) => {
     e.preventDefault();
-
     setMessage("⏳ Generating itinerary...");
-
     try {
+      const user = localStorage.getItem("user");
+      const token = user ? JSON.parse(user).token : "";
       const res = await fetch("http://localhost:5000/api/travel/plan", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`,
         },
         body: JSON.stringify({ place, days }),
       });
-
       const data = await res.json();
-
       if (res.ok) {
         setItinerary(data.itinerary);
         setMessage("");
